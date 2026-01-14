@@ -17,12 +17,12 @@ CSV_FILE = 'data/dataset_split.csv'
 DATA_ROOT = 'data/brand_2'
 
 # 학습 시 사용한 Pretrained Backbone 설정 (모델 초기화용)
-LOCAL_WEIGHT_PATH = "./model/pretrain/dinov3_convnext_tiny_pretrain_lvd1689m-21b726bb.pth"
-MODEL_ARC = 'dinov3_convnext_tiny'
+LOCAL_WEIGHT_PATH = "./model/pretrain/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth"
+MODEL_ARC = 'dinov3_vitb16'
 
 # 학습 완료된 모델 가중치 경로
 TASK_TYPE = 'brand'  # 'brand' 또는 'detail'
-TRAINED_MODEL_PATH = f"./model/train/best_model_{TASK_TYPE}.pth"
+TRAINED_MODEL_PATH = f"./model/train/dinov3_vitb16_30epoch_best_model_brand.pth"
 
 BATCH_SIZE = 32
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

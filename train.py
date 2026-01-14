@@ -18,12 +18,12 @@ CSV_FILE = 'data/dataset_split.csv'
 DATA_ROOT = 'data/brand_2'
 
 # 모델 가중치 경로
-LOCAL_WEIGHT_PATH = "./model/pretrain/dinov3_convnext_tiny_pretrain_lvd1689m-21b726bb.pth"
-MODEL_ARC = 'dinov3_convnext_tiny'
+LOCAL_WEIGHT_PATH = "./model/pretrain/dinov3_vits16_pretrain_lvd1689m-08c60483.pth"
+MODEL_ARC = 'dinov3_vits16'
 
 # 하이퍼파라미터
 BATCH_SIZE = 32
-LEARNING_RATE = 0.001
+LEARNING_RATE = 0.00001
 NUM_EPOCHS = 30
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -144,7 +144,7 @@ def train_model():
     print(f"Classes: {train_dataset.classes}")
 
     # 모델 생성
-    model = DINOv3Classifier(num_classes=num_classes, freeze_backbone=True)
+    model = DINOv3Classifier(num_classes=num_classes, freeze_backbone=False)
     model = model.to(DEVICE)
 
     # 손실함수 & 최적화
@@ -207,7 +207,7 @@ def train_model():
             if phase == 'val' and epoch_acc > best_acc:
                 best_acc = epoch_acc
                 best_model_wts = copy.deepcopy(model.state_dict())
-                torch.save(model.state_dict(), f"./model/train/best_model_{TASK_TYPE}.pth")
+                torch.save(model.state_dict(), f"./model/train/{MODEL_ARC}_{NUM_EPOCHS}epoch_best_model_{TASK_TYPE}.pth")
                 print("🌟 Best Model Saved!")
 
     print(f'\nTraining complete. Best Val Acc: {best_acc:.4f}')
